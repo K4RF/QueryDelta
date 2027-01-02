@@ -1,0 +1,30 @@
+name: QueryDelta build
+
+on:
+  pull_request:
+    branches: [develop]
+  push:
+    branches: [develop]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5
+      - name: Test core and build plugin
+        run: ./gradlew clean :core:test :intellij-plugin:buildPlugin
+      - name: Check test results and plugin archive
+        run: |
+          grep -Eq '<testsuite .*tests="[1-9][0-9]*"' core/build/test-results/test/TEST-*.xml
+          unzip -tq intellij-plugin/build/distributions/QueryDelta-*.zip
