@@ -1,0 +1,12 @@
+{
+  "case": "booking-list-100",
+  "baseline": 101,
+  "candidate": 2,
+  "delta": -99,
+  "percentage": -98.0,
+  "patterns": [
+    {"label":"bookings","a":1,"b":1},
+    {"label":"roomById","a":100,"b":0},
+    {"label":"roomsByIds","a":0,"b":1}
+  ]
+}
