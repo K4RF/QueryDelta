@@ -1,0 +1,12 @@
+<idea-plugin>
+    <id>dev.querydelta</id>
+    <name>QueryDelta</name>
+    <vendor>K4RF</vendor>
+    <description>Compare Hibernate SQL logs before and after a change. This development build provides the QueryDelta tool window shell.</description>
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="QueryDelta" anchor="bottom"
+                    factoryClass="dev.querydelta.idea.QueryDeltaToolWindowFactory"/>
+    </extensions>
+</idea-plugin>
